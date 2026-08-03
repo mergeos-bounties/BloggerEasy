@@ -420,7 +420,7 @@ class MainWindow(QMainWindow):
             mapping = {
                 "portfolio.html": "portfolio",
                 "news_portal.html": "news",
-                "dark_dev.html": "dark",
+                "dark_dev.html": "dark_dev",
                 "magazine.html": "magazine",
             }
             self.template.setCurrentText(mapping.get(self._html_path.name, "simple"))
@@ -672,7 +672,7 @@ class MainWindow(QMainWindow):
         template_for = {
             "portfolio.html": "portfolio",
             "news_portal.html": "news",
-            "dark_dev.html": "dark",
+            "dark_dev.html": "dark_dev",
             "magazine.html": "magazine",
         }
         for path in samples:
