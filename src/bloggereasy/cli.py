@@ -340,6 +340,7 @@ def _sample_for_template(template: str) -> Path:
         "portfolio": "portfolio.html",
         "portfolio_photo": "portfolio_photo.html",
         "simple": "minimal_blog.html",
+        "travel_journal": "travel_journal.html",
     }
     if template not in PRESETS:
         console.print(
