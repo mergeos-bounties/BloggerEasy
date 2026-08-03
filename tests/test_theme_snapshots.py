@@ -9,7 +9,7 @@ from bloggereasy.theme.validate import validate_theme_file
 def test_dark_and_magazine_generate_valid_xml(tmp_path: Path) -> None:
     samples = Path("data/samples/html")
     cases = [
-        ("dark_dev.html", "dark"),
+        ("dark_dev.html", "dark_dev"),
         ("magazine.html", "magazine"),
         ("contact_card.html", "simple"),
         ("resume_cv.html", "simple"),
@@ -26,8 +26,8 @@ def test_dark_and_magazine_generate_valid_xml(tmp_path: Path) -> None:
         xml = out.read_text(encoding="utf-8")
         assert "b:skin" in xml or "skin" in xml.lower()
         assert "Blog" in xml
-        # dark preset should push dark-ish background into skin
-        if tmpl == "dark":
+        # dark / dark_dev presets should push dark-ish background into skin
+        if tmpl in {"dark", "dark_dev"}:
             assert "#0f172a" in xml or "0f172a" in xml
         v = validate_theme_file(out)
         assert v["ok"] is True

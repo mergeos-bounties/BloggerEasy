@@ -129,7 +129,7 @@ def demo_cmd(
     template_for = {
         "portfolio.html": "portfolio",
         "news_portal.html": "news",
-        "dark_dev.html": "dark",
+        "dark_dev.html": "dark_dev",
     }
     for path in samples:
         out = root / f"{path.stem}.xml"
@@ -329,6 +329,7 @@ def _validate_widgets(widgets: str) -> None:
 def _sample_for_template(template: str) -> Path:
     sample_map = {
         "dark": "dark_dev.html",
+        "dark_dev": "dark_dev.html",
         "docs": "docs_blog.html",
         "food_recipe": "food_recipe.html",
         "from-image": "portfolio.html",

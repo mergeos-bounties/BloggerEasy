@@ -62,6 +62,12 @@ PRESETS: dict[str, dict] = {
         "dense": False,
         "accent": "#0055aa",
     },
+    "dark_dev": {
+        "layout_hint": "two-column",
+        "dark": True,
+        "dense": False,
+        "accent": "#38bdf8",
+    },
 }
 
 
@@ -77,7 +83,7 @@ def apply_preset(structure: PageStructure | dict, template: str) -> dict:
         out["features"] = feats
     if preset.get("dark"):
         out = apply_dark_variant(out)
-    if preset.get("accent") and not preset.get("dark"):
+    if preset.get("accent"):
         colors = dict(out.get("colors") or {})
         colors["primary"] = preset["accent"]
         out["colors"] = colors
