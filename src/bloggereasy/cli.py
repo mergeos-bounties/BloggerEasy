@@ -187,6 +187,9 @@ def gen_shortcut(
     console.print(
         f"[green]Wrote[/green] {result['output']} ({result['bytes']} bytes) from {input_path.name}"
     )
+    console.print(
+        f"[green]Preview[/green] {result['preview_output']} ({result['preview_bytes']} bytes)"
+    )
     console.print_json(
         data={
             "template": template_name,
@@ -195,6 +198,7 @@ def gen_shortcut(
             "layout": result["structure"]["layout"],
             "validation": result["validation"],
             "import_hint": result["import_hint"],
+            "preview_output": result["preview_output"],
         }
     )
 
@@ -241,12 +245,16 @@ def gen_html(
         out_path = out or (OUT_DIR / f"{sanitize_filename(input.stem)}.xml")
         result = generate_from_html(input, out_path, template=template, widgets=widgets, dark=dark)
     console.print(f"[green]Wrote[/green] {result['output']} ({result['bytes']} bytes)")
+    console.print(
+        f"[green]Preview[/green] {result['preview_output']} ({result['preview_bytes']} bytes)"
+    )
     console.print_json(
         data={
             "title": result["structure"]["title"],
             "layout": result["structure"]["layout"],
             "validation": result["validation"],
             "import_hint": result["import_hint"],
+            "preview_output": result["preview_output"],
         }
     )
 
@@ -276,8 +284,15 @@ def gen_url(
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(1) from exc
     console.print(f"[green]Wrote[/green] {result['output']}")
+    console.print(
+        f"[green]Preview[/green] {result['preview_output']} ({result['preview_bytes']} bytes)"
+    )
     console.print_json(
-        data={"title": result["structure"]["title"], "validation": result["validation"]}
+        data={
+            "title": result["structure"]["title"],
+            "validation": result["validation"],
+            "preview_output": result["preview_output"],
+        }
     )
 
 
@@ -298,11 +313,15 @@ def gen_image(
         input, out_path, title=title, template=template, widgets=widgets, dark=dark
     )
     console.print(f"[green]Wrote[/green] {result['output']} ({result['bytes']} bytes)")
+    console.print(
+        f"[green]Preview[/green] {result['preview_output']} ({result['preview_bytes']} bytes)"
+    )
     console.print_json(
         data={
             "title": result["structure"]["title"],
             "colors": result["structure"]["colors"],
             "validation": result["validation"],
+            "preview_output": result["preview_output"],
         }
     )
 
